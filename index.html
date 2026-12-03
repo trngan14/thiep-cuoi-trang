@@ -849,7 +849,7 @@ background:linear-gradient(180deg,#a01e33,var(--wine));box-shadow:inset 0 0 0 1p
 @media (max-width:899px){.gi:after{left:-43px}}
 
 /* ===================================================================================
-   📍 [ẢNH] [NGÂN HÀNG] MÃ QR LÌ XÌ: ảnh ./images/QR-nha-gai.png nằm ĐÈ lên khung QR minh họa. Chưa có ảnh thì tự hiện hình minh họa (tìm: QR-nha-gai)
+   📍 [ẢNH] [NGÂN HÀNG] MÃ QR LÌ XÌ: ảnh ./images/QR-nha-gai.jpg nằm ĐÈ lên khung QR minh họa. Chưa có ảnh thì tự hiện hình minh họa (tìm: QR-nha-gai)
    =================================================================================== */
 .qr img{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:contain;background:#fff;padding:10px;border-radius:14px}
 .qr-cap{margin:-2px auto 6px;font:500 11px var(--sans);letter-spacing:.16em;color:#8a6a2a;text-transform:uppercase}
@@ -1972,8 +1972,8 @@ background:linear-gradient(180deg,#a01e33,var(--wine));box-shadow:inset 0 0 0 1p
     
 <div class="gcw"><div class="card tilt">
     <!-- 📍 [NGÂN HÀNG] MÃ QR: hiện là hình minh họa (không quét được). Để dùng QR thật: xóa nguyên thẻ <canvas id="qr" ...></canvas> bên dưới và thay bằng <img loading="lazy" decoding="async" src="./images/qr-ngan-hang.png" alt="QR" style="width:100%;height:100%;object-fit:contain"> (ảnh QR vuông, tải từ app ngân hàng). -->
-    <!-- 📍 [ẢNH] [NGÂN HÀNG] MÃ QR: đã đặt sẵn ảnh ./images/QR-nha-gai.png (ảnh vuông tải từ app ngân hàng, tên file đúng chữ hoa thường như vậy). Chưa có ảnh thì hiện hình QR minh họa bên dưới. -->
-    <div class="qr"><canvas id="qr" width="21" height="21"></canvas><img src="./images/QR-nha-gai.png" alt="Mã QR ngân hàng để gửi lì xì" loading="lazy" decoding="async" onerror="this.remove()"></div>
+    <!-- 📍 [ẢNH] [NGÂN HÀNG] MÃ QR: đã đặt sẵn ảnh ./images/QR-nha-gai.jpg (ảnh vuông tải từ app ngân hàng, tên file đúng chữ hoa thường như vậy). Chưa có ảnh thì hiện hình QR minh họa bên dưới. -->
+    <div class="qr"><canvas id="qr" width="21" height="21"></canvas><img src="./images/QR-nha-gai.jpg" alt="Mã QR ngân hàng để gửi lì xì" loading="lazy" decoding="async" onerror="this.remove()"></div>
     <div class="qr-cap">Quét mã QR để gửi lì xì</div>
     <!-- 📍 [NGÂN HÀNG] Chủ tài khoản + Tên ngân hàng: sửa trực tiếp. SỐ TÀI KHOẢN: không sửa ở đây, sửa ở CFG.account trong phần <script> (tìm "CẤU HÌNH"). -->
     <div class="acc">Chủ tài khoản: ĐÀO THỊ THU TRANG<br>Ngân hàng: Techcombank<br>Số tài khoản: <span id="stk">19037160490014</span><button class="copy" id="cp">Sao chép</button></div>

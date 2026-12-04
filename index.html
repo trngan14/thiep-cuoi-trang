@@ -177,7 +177,6 @@ textarea{height:64px;resize:none}
 .ic.big{width:34px;height:34px;margin-bottom:6px}.ic.sm{width:15px;height:15px;margin-right:6px;color:var(--ivory)}
 .ni{width:15px;height:15px;margin-right:5px;vertical-align:-3px}
 .ico-row{display:flex;gap:18px;justify-content:center;margin-top:12px}
-.qjump{display:inline-block;margin-top:12px;padding:7px 16px;border-radius:30px;border:1px solid var(--gold2);background:rgba(90,15,26,.08);color:var(--wine);font:500 11.5px var(--sans);letter-spacing:.04em;cursor:pointer;transition:transform .2s,background .2s}.qjump:active{transform:scale(.96);background:rgba(90,15,26,.16)}
 .ico-row .ic{animation:pop 3s ease-in-out infinite}.ico-row .ic:nth-child(2){animation-delay:.4s}.ico-row .ic:nth-child(3){animation-delay:.8s}
 @keyframes pop{50%{transform:translateY(-4px) scale(1.15)}}
 .hy{font:600 38px/1 var(--serif);color:var(--wine);margin-bottom:6px;text-shadow:0 0 14px rgba(224,187,117,.9)}
@@ -1332,10 +1331,10 @@ background:linear-gradient(180deg,#a01e33,var(--wine));box-shadow:inset 0 0 0 1p
 .fams .a1{grid-column:1;grid-row:4}
 .fams .a2{grid-column:2;grid-row:4}
 .wr{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 40%,transparent 48%);mask-image:linear-gradient(90deg,#000 0,#000 40%,transparent 48%);-webkit-mask-size:250% 100%;mask-size:250% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:100% 0;mask-position:100% 0}
-.scene.active .wr{animation:wrIn 2.6s cubic-bezier(.45,0,.3,1) .5s forwards}
-.scene.active .dt.wr{animation-delay:3s;animation-duration:1.8s}
-.scene.active .lunar.wr{animation-delay:4.5s;animation-duration:1.4s}
-.scene.active .plc.wr{animation-delay:5.4s;animation-duration:1.6s}
+.scene.active .wr{animation:wrIn .65s cubic-bezier(.2,.8,.2,1) .05s forwards}
+.scene.active .dt.wr{animation-delay:.15s;animation-duration:.6s}
+.scene.active .lunar.wr{animation-delay:.25s;animation-duration:.55s}
+.scene.active .plc.wr{animation-delay:.35s;animation-duration:.6s}
 @keyframes wrIn{to{-webkit-mask-position:0 0;mask-position:0 0}}
 .names-arc{clip-path:none!important;animation:none}
 .scene.active .names-arc{animation:wrIn 2.8s cubic-bezier(.45,0,.3,1) .5s forwards}
@@ -1626,21 +1625,21 @@ background:linear-gradient(180deg,#a01e33,var(--wine));box-shadow:inset 0 0 0 1p
 .g2-rain{position:absolute;inset:-40px -20px 0;pointer-events:none;overflow:hidden;opacity:0}
 .g2-rain svg{position:absolute;top:-30px;opacity:0;will-change:transform}
 
-/* --- timeline: chạy khi có .scene.active --- */
-.scene.active .g2-box{animation:zgbxSh .4s 1.45s forwards}
-.scene.active .g2-bowg{animation:zbowW .5s .1s ease-in-out 1,zbowF .5s .55s cubic-bezier(.5,0,.8,.6) forwards}
-.scene.active .g2-tl{animation:ztailL .4s .3s ease-in forwards}
-.scene.active .g2-tr{animation:ztailR .4s .3s ease-in forwards}
-.scene.active .g2-lp{animation:zloopC .35s .4s ease-in forwards}
-.scene.active .g2-lid{animation:zlidO .55s .8s cubic-bezier(.3,1.4,.5,1) forwards}
-.scene.active .g2-lid2{animation:zlidFade .4s 1.45s forwards}
-.scene.active .g2-inner{animation:zinGl .4s .8s forwards}
-.scene.active .g2-rays{animation:zrayI 1.8s .85s ease-out forwards}
-.scene.active .g2-gold{animation:zgoldI 1.2s .8s ease-out forwards}
-.scene.active .g2-burst svg{animation:zbp var(--t) var(--d) cubic-bezier(.2,.7,.3,1) forwards}
-.scene.active .g2-rain{animation:zrainIn .6s 1.8s forwards}
-.scene.active .g2-rain svg{animation:zrf var(--t) var(--d) linear infinite}
-.scene.active .g2-top{animation:none}
+/* --- timeline: chạy khi hộp quà vào giữa màn hình (.scene.g2-open) --- */
+.scene.g2-open .g2-box{animation:zgbxSh .4s 1.45s forwards}
+.scene.g2-open .g2-bowg{animation:zbowW .5s .1s ease-in-out 1,zbowF .5s .55s cubic-bezier(.5,0,.8,.6) forwards}
+.scene.g2-open .g2-tl{animation:ztailL .4s .3s ease-in forwards}
+.scene.g2-open .g2-tr{animation:ztailR .4s .3s ease-in forwards}
+.scene.g2-open .g2-lp{animation:zloopC .35s .4s ease-in forwards}
+.scene.g2-open .g2-lid{animation:zlidO .55s .8s cubic-bezier(.3,1.4,.5,1) forwards}
+.scene.g2-open .g2-lid2{animation:zlidFade .4s 1.45s forwards}
+.scene.g2-open .g2-inner{animation:zinGl .4s .8s forwards}
+.scene.g2-open .g2-rays{animation:zrayI 1.8s .85s ease-out forwards}
+.scene.g2-open .g2-gold{animation:zgoldI 1.2s .8s ease-out forwards}
+.scene.g2-open .g2-burst svg{animation:zbp var(--t) var(--d) cubic-bezier(.2,.7,.3,1) forwards}
+.scene.g2-open .g2-rain{animation:zrainIn .6s 1.8s forwards}
+.scene.g2-open .g2-rain svg{animation:zrf var(--t) var(--d) linear infinite}
+.scene.g2-open .g2-top{animation:none}
 @keyframes zbowW{0%,100%{transform:rotate(0)}20%{transform:rotate(-5deg)}40%{transform:rotate(5deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(3deg)}}
 .g2-bowg{transform-origin:150px 92px}
 @keyframes zbowF{to{transform:translate(70px,-190px) rotate(40deg) scale(.7);opacity:0}}
@@ -1666,11 +1665,11 @@ background:linear-gradient(180deg,#a01e33,var(--wine));box-shadow:inset 0 0 0 1p
 @keyframes zgbxSh{to{opacity:0;transform:translateY(14px) scale(.9)}}
 .g2-box{transform-origin:150px 270px}
 @media(max-width:560px){.g2-top{width:270px;height:270px;margin:-135px 0 0 -135px}.g2-box{transform:scale(.9);transform-origin:50% 100%}}
-@media(prefers-reduced-motion:reduce){.scene.active .g2-box *,.scene.active .g2-top,.scene.active .g2-burst svg,.scene.active .g2-rain svg{animation-duration:.01s!important;animation-delay:0s!important}}
+@media(prefers-reduced-motion:reduce){.scene.g2-open .g2-box *,.scene.g2-open .g2-top,.scene.g2-open .g2-burst svg,.scene.g2-open .g2-rain svg{animation-duration:.01s!important;animation-delay:0s!important}}
 
 @keyframes gcIn{0%{opacity:0;transform:scale(.55)}70%{transform:scale(1.04)}100%{opacity:1;transform:none}}
-.scene.active .g2-stage .gcw{animation:gcIn .6s 1.5s cubic-bezier(.2,.8,.2,1) both}
-.g2-stage .gcw{position:relative;z-index:2}
+.scene.g2-open .g2-stage .gcw{animation:gcIn .6s 1.5s cubic-bezier(.2,.8,.2,1) both;pointer-events:auto}
+.g2-stage .gcw{position:relative;z-index:2;opacity:0;pointer-events:none}
 .mono path{stroke-dasharray:none;stroke-dashoffset:0;animation:none}.mono{clip-path:inset(0 100% 0 0);animation:atWipe 2.2s cubic-bezier(.4,0,.2,1) .5s forwards}@keyframes atWipe{to{clip-path:inset(0 0 0 0)}}.cu-emblem .ring .cu-at{width:78%;height:78%;filter:drop-shadow(0 0 8px rgba(255,214,140,.55))}</style>
 </head>
 <body>
@@ -1750,7 +1749,6 @@ background:linear-gradient(180deg,#a01e33,var(--wine));box-shadow:inset 0 0 0 1p
     <!-- 📍 [TÊN] TÊN cô dâu chú rể (trang bìa): sửa chữ trong <h1 class="names">. Muốn thêm chức danh nhỏ bên dưới tên: thêm <div class="role">chức danh</div> ngay sau thẻ </h1> -->
     <div class="pair nm"><div><h1 class="names">Đào Trọng An</h1></div><span></span><div><h1 class="names">Đào Thị Thu Trang</h1></div></div>
     <div class="ico-row"><svg class="ic"><use href="#i-ring"/></svg><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-glass"/></svg></div>
-    <button type="button" class="qjump" onclick="go(scenes.indexOf(document.querySelector('[data-i=&quot;2&quot;]')))">Xem ngày giờ &amp; Bản đồ ↓</button>
   </div>
   <div class="hint">Vuốt lên để mở khóa thông tin<br>Kéo để bắt đầu dòng thời gian ⌄</div>
 </section>
@@ -1836,7 +1834,7 @@ background:linear-gradient(180deg,#a01e33,var(--wine));box-shadow:inset 0 0 0 1p
     <div class="fams">
       <h4>NHÀ TRAI</h4><h4>NHÀ GÁI</h4>
       <div class="pr p1"><small>Bà</small><b>Đào Thị Nhung</b></div>
-      <div class="pr p2"><small>Ông</small><b>Đào Văn Nến</b></div>
+      <div class="pr p2"><small>Ông</small><b>Đào Văn Nến (Linh)</b></div>
       <div class="pr p3"><small>Bà</small><b>Phan Thị Huyền</b></div>
       <div class="ad a1"><small>Tư gia</small>Hà Phong, Mê Linh, Hà Nội</div>
       <div class="ad a2"><small>Tư gia</small>Trung Hậu Đoài, Mê Linh, Hà Nội</div>
@@ -2145,7 +2143,7 @@ function after(fw){window.deepKick&&deepKick();app.classList.toggle('calm',scene
  for(let k=0;k<3;k++){const r=document.createElement('i');r.className='rp';r.style.animationDelay=k*.3+'s';app.appendChild(r);setTimeout(()=>r.remove(),2800)}
  mini.style.left=cur/(scenes.length-1)*100+'%'}
 const cd=[...Array(9)].map((_,i)=>({x:i,h:20+Math.random()*50,up:Math.random()>.4}));
-let lT=0,crT=-999,CRr=null,CAr=null;
+let lT=0,crT=-999,CRr=null,CAr=null,fwOn=0;
 (function loop(t){if(document.hidden||fwOn||(LITE&&t-lT<33)){requestAnimationFrame(loop);return}lT=t;cx.clearRect(0,0,W,H);
  cd.forEach((k,i)=>{const bx=W*.06+i*(W*.105),bh=k.h+Math.sin(t/900+i)*8;cx.globalAlpha=.12;cx.fillStyle=k.up?'#e0bb75':'#c4364a';cx.fillRect(bx,H-60-bh-i*14,5,bh);cx.fillRect(bx+2,H-70-bh-i*14,1,bh+20)});
  cx.shadowBlur=0;pet.forEach(p=>{p.y+=p.v;p.x+=Math.sin(p.w+=.02)*.6;p.r+=.02;if(p.y>H+10){p.y=-10;p.x=Math.random()*W}cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.globalAlpha=.65;cx.fillStyle='#ff9ebb';cx.beginPath();cx.ellipse(0,0,p.s,p.s*.5,0,0,7);cx.fill();cx.restore()});
@@ -2360,7 +2358,7 @@ $('#sC').innerHTML='<div class="sky"></div><canvas id="stc" class="stc"></canvas
  +capH(3,'Lời cầu hôn');
 $$('.ig').forEach(e=>{const s=IMG[e.dataset.k];if(s){const im=new Image();im.onload=()=>{e.innerHTML='';e.style.backgroundImage='url('+s+')';e.classList.add('has')};im.src=s}});
 [['.cl','skyline'],['.hills','hills'],['.trees','trees']].forEach(([q,k])=>{const e=$('#sA '+q);if(IMG[k])e.style.background='url('+IMG[k]+') repeat-x 0 100%/auto 100%'});
-let tm=[],fwOn=0,fwP=[],fwT;const T=(f,d)=>tm.push(setTimeout(f,d));
+let tm=[],fwP=[],fwT;const T=(f,d)=>tm.push(setTimeout(f,d));
 const cap=(s,t)=>{const e=s.querySelector('.cap em');e.style.opacity=0;setTimeout(()=>{e.textContent=t;e.style.opacity=1},250)};
 /* ===================== 📍 [HIỆU ỨNG] PHÁO HOA "An ♥ Trang" =====================
    - Tên lửa bay lên rồi nổ nhiều kiểu (tròn, vòng, trái tim, liễu rủ) kèm hạt lung linh.
@@ -2390,12 +2388,12 @@ function fwStart(){const c=$('#fwc'),x=c.getContext('2d'),W=c.width=app.clientWi
   for(let yy=0;yy<o.height;yy+=st)for(let xx=0;xx<o.width;xx+=st)if(d[(yy*o.width+xx)*4+3]>128)P.push([xx,yy+oy,xx<x0+a+gap/2?'255,220,130':xx>x0+a+hw+gap*1.5?'255,245,225':'255,110,150']);
   return P};
  const PT=fwText();
- const finale=()=>{if(!fwOn)return;rocket(W/2,H*.3,(X,Y)=>{boom(X,Y,'255,230,170',2);PT.forEach(p=>fwP.push({x:X,y:Y,vx:0,vy:0,tx:p[0],ty:p[1],m:1,l:1,d:.0065,g:0,s:2.200,c:p[2],a:0}));for(let i=0;i<70;i++)add(X,Y,(Math.random()-.5)*9,(Math.random()-.5)*9,'255,230,170',{d:.025})});T(finale,13000)};
- T(volley,500);T(()=>{[0,350,700].forEach(dl=>T(()=>fwOn&&rocket(W*(.2+Math.random()*.6),H*(.14+Math.random()*.2),burst),dl))},900);T(finale,3000);
+ const finale=()=>{if(!fwOn)return;rocket(W/2,H*.3,(X,Y)=>{boom(X,Y,'255,230,170',2);PT.forEach(p=>fwP.push({x:X,y:Y,vx:0,vy:0,tx:p[0],ty:p[1],m:1,l:1,d:.0065,g:0,s:2.200,c:p[2],a:0}));for(let i=0;i<70;i++)add(X,Y,(Math.random()-.5)*9,(Math.random()-.5)*9,'255,230,170',{d:.025})});T(finale,7500)};
+ T(volley,0);T(()=>{[0,180,360].forEach(dl=>T(()=>fwOn&&rocket(W*(.2+Math.random()*.6),H*(.14+Math.random()*.2),burst),dl))},50);T(finale,250);
  (function lp(){if(!fwOn){x.clearRect(0,0,W,H);return}x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,.24)';x.fillRect(0,0,W,H);x.globalCompositeOperation='lighter';
-  for(let i=R.length-1;i>=0;i--){const r=R[i],dx=r.tx-r.x,dy=r.ty-r.y,dd=Math.hypot(dx,dy);if(dd<12){R.splice(i,1);r.cb(r.x,r.y);continue}r.x+=dx/dd*10;r.y+=dy/dd*10;add(r.x,r.y,(Math.random()-.5)*.6,Math.random()*.8,'255,200,120',{d:.06,g:0,s:1.200});x.fillStyle='#fff';x.beginPath();x.arc(r.x,r.y,2.200,0,7);x.fill()}
+  for(let i=R.length-1;i>=0;i--){const r=R[i],dx=r.tx-r.x,dy=r.ty-r.y,dd=Math.hypot(dx,dy);if(dd<20){R.splice(i,1);r.cb(r.x,r.y);continue}r.x+=dx/dd*18;r.y+=dy/dd*18;add(r.x,r.y,(Math.random()-.5)*.6,Math.random()*.8,'255,200,120',{d:.06,g:0,s:1.200});x.fillStyle='#fff';x.beginPath();x.arc(r.x,r.y,2.200,0,7);x.fill()}
   if(fwP.length>(LITE?750:2500))fwP.splice(0,fwP.length-(LITE?750:2500));
-  fwP=fwP.filter(p=>{p.a++;if(p.m==1){if(p.a<260){p.x+=(p.tx-p.x)*.07+(Math.random()-.5)*.22;p.y+=(p.ty-p.y)*.07+(Math.random()-.5)*.22}else{p.m=0;p.vx=(Math.random()-.5)*1.200;p.vy=-Math.random()*.6;p.g=.03;p.d=.013}}else{p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.vx*=.985}
+  fwP=fwP.filter(p=>{p.a++;if(p.m==1){if(p.a<180){p.x+=(p.tx-p.x)*.16+(Math.random()-.5)*.22;p.y+=(p.ty-p.y)*.16+(Math.random()-.5)*.22}else{p.m=0;p.vx=(Math.random()-.5)*1.200;p.vy=-Math.random()*.6;p.g=.03;p.d=.013}}else{p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.vx*=.985}
    p.l-=p.d;if(p.cr&&p.l<.55){p.cr=0;for(let q=0;q<3;q++)add(p.x,p.y,(Math.random()-.5)*2.6,(Math.random()-.5)*2.6,'255,255,255',{d:.05,s:1,cr:0})}if(p.l<=0)return false;const al=Math.min(1,p.l*1.4)*(p.m==1?.95:.9);
    x.fillStyle='rgba('+p.c+','+al*.18+')';x.beginPath();x.arc(p.x,p.y,p.s*3.200,0,7);x.fill();x.fillStyle='rgba('+p.c+','+al+')';x.beginPath();x.arc(p.x,p.y,p.s,0,7);x.fill();return true});
   for(let i=FL.length-1;i>=0;i--){const f=FL[i];f.l-=.045;if(f.l<=0){FL.splice(i,1);continue}const r=(70+(1-f.l)*210)*sc*f.b,gr=x.createRadialGradient(f.x,f.y,0,f.x,f.y,r);gr.addColorStop(0,'rgba('+f.c+','+f.l*.7+')');gr.addColorStop(.4,'rgba('+f.c+','+f.l*.2+')');gr.addColorStop(1,'rgba('+f.c+',0)');x.fillStyle=gr;x.beginPath();x.arc(f.x,f.y,r,0,7);x.fill();
@@ -2411,7 +2409,7 @@ function story(){tm.forEach(clearTimeout);tm=[];fwOn=0;clearInterval(fwT);stcSto
   T(()=>s.style.setProperty('--cam',1),3200);T(()=>{s.dataset.stage=2;cap(s,'Cấp 3 · THPT Mê Linh, xe đạp điện')},5800);
   T(()=>s.style.setProperty('--cam',2),8200);T(()=>{s.dataset.stage=3;s.classList.remove('moving');cap(s,'Đại học · ĐHQG Hà Nội: Y Dược & Kinh tế')},11200)}
  if(k=='B')hjStart();
- if(k=='C'){cap(s,'Hạ Long · Dưới chân ngọn hải đăng');stcStart();T(fwStart,400)}}
+ if(k=='C'){cap(s,'Hạ Long · Dưới chân ngọn hải đăng');stcStart();fwStart()}}
 $('#sA').dataset.stage=1;
 /* ===================== 📍 [NHẠC] LOGIC NHẠC NỀN (TỰ PHÁT THÔNG MINH) =====================
    Ba lớp, hoàn toàn tự động:
@@ -2501,7 +2499,7 @@ function skyFlash(col,big){const e=$('#sC .sf');if(!e)return;e.style.setProperty
  function openCurtain(){if(opened)return;opened=true;app.classList.add('opened');cu.classList.add('open');app.classList.add('hero-play');if(hl)hl.classList.add('go');
   setTimeout(()=>{try{burst(90)}catch(e){}},1300);setTimeout(()=>{try{burst(60)}catch(e){}},2500);
   setTimeout(()=>{lock=false},1800);setTimeout(()=>{cu.style.display='none';if(hl)hl.style.display='none'},3300);setTimeout(()=>app.classList.remove('hero-play'),9500)}
- cu.addEventListener('click',openCurtain);cu.addEventListener('touchend',openCurtain,{passive:true});
+ cu.addEventListener('pointerdown',openCurtain,{passive:true});cu.addEventListener('click',openCurtain);cu.addEventListener('touchend',openCurtain,{passive:true});
  setTimeout(openCurtain,1100)})();
 // start
 $('#up').style.visibility='hidden';
@@ -2514,6 +2512,8 @@ const IOa=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('
 const IOc=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;want=scenes.indexOf(e.target);clearTimeout(curT);curT=setTimeout(()=>setCur(want),setCur.ok?130:0)}),{rootMargin:'-50% 0px -50% 0px',threshold:0});
 const IOs=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const i=+e.target.dataset.i;HJ.want=i;if(cur===IBS&&HJ.i!==i&&HJ.i!==-1)hjGo(i)}),{rootMargin:'-50% 0px -50% 0px',threshold:0});
 scenes.forEach(x=>{IOa.observe(x);IOc.observe(x)});
+const gSc=document.querySelector('.scene[data-i="4"]');
+if(gSc){new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)gSc.classList.add('g2-open')}),{rootMargin:'-38% 0px -38% 0px',threshold:0}).observe(gSc)}
 /* ===== 📍 [HIỆU ỨNG] SỢI CHỈ ĐỎ ĐỊNH MỆNH (tìm: SỢI CHỈ) - dòng thời gian xuyên suốt Hành trình -> Cầu hôn -> Phòng Lab ===== */
 const TH=document.createElement('div');TH.id='thread';TH.setAttribute('aria-hidden','true');TH.innerHTML='<i class="fill"></i><i class="bead"></i>';STG.appendChild(TH);
 let thTop=0,thH=1;

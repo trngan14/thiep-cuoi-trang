@@ -34,7 +34,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&amp;family=Be+Vietnam+Pro:wght@300;400;500&amp;family=Great+Vibes&amp;display=swap" rel="stylesheet">
 <style>
 /* 📍 [ẢNH] HỌA TIẾT TRỐNG ĐỒNG NỀN: đường dẫn ./images/trong-dong.webp (file đi kèm). Nhớ tải file này lên host cùng thư mục images. Đổi tên file thì sửa ngay trong url(...) bên dưới. */
-:root{--drum:url(./images/trong-dong.webp);--wine:#5a0f1a;--wine2:#2e060d;--gold:#e0bb75;--gold2:#a8803a;--ivory:#f8f2e4;--ink:#3a0d14;--night:#0b0709;
+:root{--wine:#5a0f1a;--wine2:#2e060d;--gold:#e0bb75;--gold2:#a8803a;--ivory:#f8f2e4;--ink:#3a0d14;--night:#0b0709;
 --serif:'Playfair Display','Times New Roman',serif;--sans:'Be Vietnam Pro',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#050304;overflow:hidden;font-family:var(--sans);color:var(--ivory)}
@@ -177,6 +177,7 @@ textarea{height:64px;resize:none}
 .ic.big{width:34px;height:34px;margin-bottom:6px}.ic.sm{width:15px;height:15px;margin-right:6px;color:var(--ivory)}
 .ni{width:15px;height:15px;margin-right:5px;vertical-align:-3px}
 .ico-row{display:flex;gap:18px;justify-content:center;margin-top:12px}
+.qjump{display:inline-block;margin-top:12px;padding:7px 16px;border-radius:30px;border:1px solid var(--gold2);background:rgba(90,15,26,.08);color:var(--wine);font:500 11.5px var(--sans);letter-spacing:.04em;cursor:pointer;transition:transform .2s,background .2s}.qjump:active{transform:scale(.96);background:rgba(90,15,26,.16)}
 .ico-row .ic{animation:pop 3s ease-in-out infinite}.ico-row .ic:nth-child(2){animation-delay:.4s}.ico-row .ic:nth-child(3){animation-delay:.8s}
 @keyframes pop{50%{transform:translateY(-4px) scale(1.15)}}
 .hy{font:600 38px/1 var(--serif);color:var(--wine);margin-bottom:6px;text-shadow:0 0 14px rgba(224,187,117,.9)}
@@ -1187,7 +1188,7 @@ background:linear-gradient(180deg,#a01e33,var(--wine));box-shadow:inset 0 0 0 1p
 .scene.story{overflow:hidden!important;overflow:clip!important;height:100vh;height:100dvh}
 #sGal.gscroll{height:auto!important;min-height:0;padding-bottom:110px}
 /* Hành trình: khung sticky + 5 cột mốc */
-#sB{height:440vh;height:440dvh;background:none!important;display:block}
+#sB{height:300vh;height:300dvh;background:none!important;display:block}
 #sB>.stick{position:sticky!important;top:0;height:100vh;height:100dvh;overflow:hidden;background:radial-gradient(120% 90% at 50% 0,#5e1526,#2a0810 62%,#12030a)}
 #sB>.stick>*{position:absolute}
 #sB .jr-s{position:absolute;left:0;width:2px;top:calc(50vh + var(--i)*60vh);top:calc(50dvh + var(--i)*60dvh);height:60vh;height:60dvh;pointer-events:none;visibility:hidden}
@@ -1729,7 +1730,7 @@ background:linear-gradient(180deg,#a01e33,var(--wine));box-shadow:inset 0 0 0 1p
      Cách 2: link đầy đủ https://ten-mien-cua-ban.com/audio/nhac-cuoi.mp3
      Nên dùng mp3 128kbps, dưới 4MB (nhạc cắt khoảng 2-3 phút, tự lặp lại). Nút loa nằm ở góc trên bên phải.
      Trình duyệt chặn tự phát nhạc, nên nhạc bắt đầu ngay khi khách CHẠM/CLICK lần đầu vào thiệp. -->
-<audio id="bgm" src="./audio/nhac-cuoi.mp3?v=2" loop preload="auto"></audio>
+<audio id="bgm" src="./audio/nhac-cuoi.mp3?v=2" loop preload="metadata"></audio>
 <button class="nav sound" id="snd" aria-label="Bật hoặc tắt nhạc nền" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6"/><path class="w w2" d="M18 6.500a8 8 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button><span class="sndhint" id="sndhint">Chạm để bật nhạc ♪</span>
 <nav class="dots" id="dots" aria-label="Các phần của thiệp"></nav>
 
@@ -1749,6 +1750,7 @@ background:linear-gradient(180deg,#a01e33,var(--wine));box-shadow:inset 0 0 0 1p
     <!-- 📍 [TÊN] TÊN cô dâu chú rể (trang bìa): sửa chữ trong <h1 class="names">. Muốn thêm chức danh nhỏ bên dưới tên: thêm <div class="role">chức danh</div> ngay sau thẻ </h1> -->
     <div class="pair nm"><div><h1 class="names">Đào Trọng An</h1></div><span></span><div><h1 class="names">Đào Thị Thu Trang</h1></div></div>
     <div class="ico-row"><svg class="ic"><use href="#i-ring"/></svg><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-glass"/></svg></div>
+    <button type="button" class="qjump" onclick="go(scenes.indexOf(document.querySelector('[data-i=&quot;2&quot;]')))">Xem ngày giờ &amp; Bản đồ ↓</button>
   </div>
   <div class="hint">Vuốt lên để mở khóa thông tin<br>Kéo để bắt đầu dòng thời gian ⌄</div>
 </section>
@@ -1858,7 +1860,7 @@ background:linear-gradient(180deg,#a01e33,var(--wine));box-shadow:inset 0 0 0 1p
       <div class="evs"><div><small>Tiệc chung vui nhà gái</small><b>17:00</b><em>19/12/2026</em></div><div><small>Lễ vu quy</small><b>08:00</b><em>20/12/2026</em></div></div>
       
     <!-- 📍 [MAPS] LINK GOOGLE MAPS: mở Google Maps, tìm địa điểm, Chia sẻ, Sao chép liên kết, dán thay phần giữa href bên dưới. Link kiểu https://maps.app.goo.gl/xxxx là dùng được. Nút mở Google Maps trong tab mới. -->
-      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Trung+H%E1%BA%ADu+%C4%90o%C3%A0i%2C+M%C3%AA+Linh%2C+H%C3%A0+N%E1%BB%99i" target="_blank" rel="noopener"><svg class="ic sm"><use href="#i-pin"/></svg>MỞ GOOGLE MAPS</a>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=21.153722%2C105.754778" target="_blank" rel="noopener"><svg class="ic sm"><use href="#i-pin"/></svg>MỞ GOOGLE MAPS</a>
     
     </div>
   </div>
@@ -2144,7 +2146,7 @@ function after(fw){window.deepKick&&deepKick();app.classList.toggle('calm',scene
  mini.style.left=cur/(scenes.length-1)*100+'%'}
 const cd=[...Array(9)].map((_,i)=>({x:i,h:20+Math.random()*50,up:Math.random()>.4}));
 let lT=0,crT=-999,CRr=null,CAr=null;
-(function loop(t){if(document.hidden||(LITE&&t-lT<33)){requestAnimationFrame(loop);return}lT=t;cx.clearRect(0,0,W,H);
+(function loop(t){if(document.hidden||fwOn||(LITE&&t-lT<33)){requestAnimationFrame(loop);return}lT=t;cx.clearRect(0,0,W,H);
  cd.forEach((k,i)=>{const bx=W*.06+i*(W*.105),bh=k.h+Math.sin(t/900+i)*8;cx.globalAlpha=.12;cx.fillStyle=k.up?'#e0bb75':'#c4364a';cx.fillRect(bx,H-60-bh-i*14,5,bh);cx.fillRect(bx+2,H-70-bh-i*14,1,bh+20)});
  cx.shadowBlur=0;pet.forEach(p=>{p.y+=p.v;p.x+=Math.sin(p.w+=.02)*.6;p.r+=.02;if(p.y>H+10){p.y=-10;p.x=Math.random()*W}cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.globalAlpha=.65;cx.fillStyle='#ff9ebb';cx.beginPath();cx.ellipse(0,0,p.s,p.s*.5,0,0,7);cx.fill();cx.restore()});
  if(drv){if(t-crT>90){crT=t;CRr=$('#car').getBoundingClientRect();CAr=app.getBoundingClientRect()}const r=CRr,a=CAr;for(let k=0;k<3;k++)mk(back?r.right-a.left-30:r.left-a.left+30,r.top-a.top+r.height*.52,2)}
@@ -2200,44 +2202,11 @@ const CB=(x,y,g,c,s,ex)=>{const m=g=='m';return '<g transform="translate('+x+' '
 const LS=(d,c)=>'<path d="'+d+'" stroke="'+c+'" stroke-width="5.500" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
 const SK='#ffdcc2',NV='#2c3e75',SH=(x,y)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="6" ry="3.200" fill="#fff" stroke="#c9c9d6"/>';
 const GR=(id,a,b,v)=>'<linearGradient id="'+id+'" x1="0" y1="0" x2="'+(v?0:1)+'" y2="'+(v?1:0)+'"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient>';
-const WIN=(x,y,p)=>'<path class="wn" d="M'+x+' '+(y+24)+'V'+(y+11)+'a11 11 0 0 1 22 0V'+(y+24)+'z" fill="url(#'+p+')" stroke="#fff" stroke-width="2.200"/><path d="M'+(x+11)+' '+y+'V'+(y+24)+'M'+x+' '+(y+15)+'H'+(x+22)+'" stroke="#fff" stroke-width="1.200"/>';
-const TREE=(x,y,k,a,b,c)=>'<g transform="translate('+x+' '+y+') scale('+(k||1)+')"><rect x="-4" y="0" width="8" height="64" rx="3" fill="#8b5a33"/><circle cy="-6" r="34" fill="'+(a||'#47a857')+'"/><circle cx="-18" cy="6" r="22" fill="'+(b||'#3a9249')+'"/><circle cx="20" cy="2" r="24" fill="'+(c||'#5dc06b')+'"/><circle cx="-6" cy="-20" r="14" fill="#fff" opacity=".22"/></g>';
-const SHD='<ellipse cx="200" cy="288" rx="195" ry="9" fill="rgba(60,30,20,.2)"/>';
-const FLAG=(x,y)=>'<path d="M'+x+' '+y+'V'+(y+66)+'" stroke="#777" stroke-width="2"/><g class="flag"><path d="M'+x+' '+y+'h30l-6 9 6 9h-30z" fill="#d62828"/><circle cx="'+(x+12)+'" cy="'+(y+9)+'" r="3.500" fill="#ffdd00"/></g>';
-const FT='font-family="Be Vietnam Pro,sans-serif" font-weight="700" text-anchor="middle"';
-const LM1='<svg viewBox="0 0 400 300"><defs>'+GR('a1','#fff7da','#f1d58a',1)+GR('a2','#ef6a54','#b03434',1)+GR('ag','#cdeeff','#6fb5e6',1)+'<pattern id="ap" width="14" height="26" patternUnits="userSpaceOnUse"><path d="M3 26V8l4-5 4 5v18z" fill="#fff" stroke="#e5c77a" stroke-width=".8"/></pattern></defs>'+SHD+TREE(30,186,1)+TREE(372,194,.92)
-+'<rect x="60" y="172" width="110" height="108" fill="url(#a1)" stroke="#d6b05a"/><rect x="230" y="172" width="110" height="108" fill="url(#a1)" stroke="#d6b05a"/><path d="M50 174L115 138L180 174z" fill="url(#a2)"/><path d="M220 174L285 138L350 174z" fill="url(#a2)"/><rect x="158" y="132" width="84" height="148" fill="url(#a1)" stroke="#d6b05a"/><path d="M148 134L200 92L252 134z" fill="url(#a2)"/><circle cx="200" cy="118" r="11" fill="#fff" stroke="#c9973f" stroke-width="2"/><path d="M200 111V118L205 121" stroke="#333" stroke-width="1.500"/>'+FLAG(200,26)
-+'<rect x="154" y="150" width="92" height="20" rx="4" fill="#b32d2d" stroke="#ffd36b" stroke-width="1.500"/><text x="200" y="164" '+FT+' font-size="11" fill="#ffe9a8">TRƯỜNG THCS</text>'
-+[72,104,136,242,274,306].map(x=>WIN(x,190,'ag')+WIN(x,234,'ag')).join('')+WIN(168,180,'ag')+WIN(210,180,'ag')
-+'<path d="M184 280V226a16 16 0 0 1 32 0V280z" fill="#8a4b2a" stroke="#ffd36b" stroke-width="1.500"/><circle cx="210" cy="256" r="2" fill="#ffd36b"/><rect x="170" y="272" width="60" height="8" rx="2" fill="#e8d9b5"/><rect x="16" y="256" width="150" height="26" fill="url(#ap)"/><rect x="234" y="256" width="150" height="26" fill="url(#ap)"/><path d="M16 266H166M16 276H166M234 266H384M234 276H384" stroke="#e5c77a" stroke-width="2"/><circle cx="108" cy="276" r="5" fill="#ff8fb0"/><circle cx="118" cy="272" r="4" fill="#ffd36b"/><circle cx="290" cy="276" r="5" fill="#ff8fb0"/><circle cx="300" cy="272" r="4" fill="#fff"/></svg>';
-const PH=(x,y,k)=>TREE(x,y,k,'#e8453c','#f4673f','#d63a34');
-const LM2='<svg viewBox="0 0 400 300"><defs>'+GR('b1','#fffaf3','#f1d9c4',1)+GR('b2','#9fd8f7','#4d94d1',1)+GR('b3','#d9c7a8','#cdb68e')+GR('b4','#d9382f','#9e1f24',1)+'<pattern id="b5" width="28" height="30" patternUnits="userSpaceOnUse"><rect x="4" y="5" width="20" height="20" rx="3" fill="url(#b2)" stroke="#fff" stroke-width="1.500"/></pattern></defs>'+SHD+PH(26,190,1)+PH(376,198,.9)
-+'<rect x="40" y="96" width="320" height="176" fill="url(#b1)" stroke="#e1c3a8"/><rect x="32" y="86" width="336" height="16" fill="url(#b4)"/><text x="200" y="98" '+FT+' font-size="10" fill="#ffe9a8">TRƯỜNG THPT MÊ LINH</text><rect x="54" y="114" width="292" height="118" fill="url(#b5)"/>'+FLAG(350,22)
-+'<rect x="86" y="190" width="28" height="90" fill="url(#b3)" stroke="#bfa57a"/><rect x="286" y="190" width="28" height="90" fill="url(#b3)" stroke="#bfa57a"/><rect x="82" y="184" width="36" height="9" rx="2" fill="#e9d9b6"/><rect x="282" y="184" width="36" height="9" rx="2" fill="#e9d9b6"/><circle cx="100" cy="176" r="7" fill="#ffd36b"/><circle cx="300" cy="176" r="7" fill="#ffd36b"/><rect x="80" y="152" width="240" height="26" rx="13" fill="url(#b4)" stroke="#ffd36b" stroke-width="2"/><text x="200" y="170" '+FT+' font-size="11" fill="#ffe9a8">CỔNG TRƯỜNG</text><path d="M114 192V280M124 192V280M276 192V280M286 192V280" stroke="#6b6b75" stroke-width="2"/><circle cx="150" cy="276" r="5" fill="#ff5a4a"/><circle cx="160" cy="272" r="4" fill="#ffb199"/><circle cx="250" cy="276" r="5" fill="#ff5a4a"/></svg>';
-const LM3='<svg viewBox="0 0 400 300"><defs>'+GR('c1','#ffffff','#d8efe9',1)+GR('c2','#86b6ff','#274ba8',1)+GR('c3','#fff1c9','#d9a94a')+'<pattern id="c4" width="92" height="20" patternUnits="userSpaceOnUse"><rect x="2" y="4" width="88" height="12" rx="2" fill="#7fd0c2" stroke="#fff"/></pattern><pattern id="c5" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 0H20M0 0V20" stroke="#fff" stroke-opacity=".55"/></pattern></defs>'+SHD
-+'<rect x="8" y="100" width="118" height="172" fill="url(#c1)" stroke="#bfe0d8"/><rect x="8" y="100" width="118" height="12" fill="#1f9d8a"/><text x="67" y="109" '+FT+' font-size="8" fill="#fff">ĐH Y DƯỢC</text><rect x="20" y="122" width="94" height="140" fill="url(#c4)"/><circle cx="67" cy="84" r="17" fill="#fff" stroke="#1f9d8a" stroke-width="3"/><path d="M67 74v20M57 84h20" stroke="#e63946" stroke-width="6" stroke-linecap="round"/>'
-+'<rect x="276" y="44" width="116" height="228" fill="url(#c2)" stroke="#3a5bd9"/><rect x="276" y="44" width="116" height="228" fill="url(#c5)"/><rect x="276" y="44" width="116" height="18" fill="#23408f"/><text x="334" y="57" '+FT+' font-size="9.500" fill="#fff">ĐH KINH TẾ</text>'
-+'<rect x="146" y="146" width="18" height="134" fill="url(#c3)" stroke="#a87b2a"/><rect x="236" y="146" width="18" height="134" fill="url(#c3)" stroke="#a87b2a"/><path d="M134 148Q200 90 266 148z" fill="url(#c3)" stroke="#a87b2a" stroke-width="2"/><circle cx="200" cy="124" r="10" fill="#fff" stroke="#c9973f" stroke-width="2"/><path d="M200 117l2.200 4.800 5 .6-3.700 3.400 1 5-4.500-2.600-4.500 2.600 1-5-3.700-3.400 5-.6z" fill="#d62828"/><rect x="138" y="148" width="124" height="24" rx="4" fill="#7a1a2a" stroke="#ffd36b" stroke-width="2"/><text x="200" y="165" '+FT+' font-size="11" fill="#ffe9a8">ĐHQG HÀ NỘI</text>'+TREE(112,206,.55)+TREE(290,210,.55)+'<path d="M2 280H398" stroke="#7cc576" stroke-width="6"/></svg>';
-const WH=(x,y,r)=>'<g class="wh" style="transform-box:view-box;transform-origin:'+x+'px '+y+'px"><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="none" stroke="#2b2b33" stroke-width="5"/><circle cx="'+x+'" cy="'+y+'" r="'+(r-3)+'" fill="none" stroke="#c9c9d6"/><path d="M'+x+' '+(y-r)+'V'+(y+r)+'M'+(x-r)+' '+y+'H'+(x+r)+'M'+(x-r*.7)+' '+(y-r*.7)+'L'+(x+r*.7)+' '+(y+r*.7)+'M'+(x-r*.7)+' '+(y+r*.7)+'L'+(x+r*.7)+' '+(y-r*.7)+'" stroke="#bbb"/><circle cx="'+x+'" cy="'+y+'" r="3.500" fill="#e0bb75"/></g>';
-const BIKE='<svg viewBox="0 0 190 140"><ellipse cx="97" cy="135" rx="82" ry="5" fill="rgba(0,0,0,.22)"/>'+WH(44,106,26)+WH(150,106,26)+'<path d="M44 106H90L78 72L44 106M90 106L136 70L78 72M136 70L150 106M136 70L133 60M128 60H146" stroke="#ec5b83" stroke-width="4.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 82H68" stroke="#555" stroke-width="3"/><rect x="72" y="65" width="19" height="7" rx="3.500" fill="#3a0912"/><path d="M142 66h22l-3 17h-16z" fill="#c98b4a"/><circle cx="150" cy="63" r="5" fill="#ff7a9a"/><circle cx="158" cy="62" r="4.500" fill="#ffd36b"/><circle cx="153" cy="57" r="4" fill="#fff"/>'
-+LS('M46 84L50 100M56 84L60 98',SK)+SH(50,102)+SH(60,100)+'<path d="M38 70L66 70L72 86L32 86z" fill="'+NV+'"/>'+CB(52,45,'f','#fff',.95,'')+'<path d="M64 62L88 62" stroke="'+SK+'" stroke-width="5" stroke-linecap="round"/>'
-+LS('M96 72L114 84L98 104',NV)+SH(98,106)+CB(98,36,'m','#fff',1,'<path d="M-3 17l3 10 3-10z" fill="#2a6fb5"/>')+'<path d="M106 58L132 62" stroke="'+SK+'" stroke-width="5" stroke-linecap="round"/></svg>';
-const HELM=c=>'<path d="M-20-3C-22-28 22-28 20-3Q0-9-20-3z" fill="'+c+'" stroke="#e0bb75"/>';
-const EBIKE='<svg viewBox="0 0 190 140"><defs>'+GR('e1','#8fe3d3','#379c8f',1)+'</defs><ellipse cx="97" cy="135" rx="84" ry="5" fill="rgba(0,0,0,.22)"/>'+WH(42,110,22)+WH(152,110,22)+'<path d="M30 98Q36 72 74 80H118Q142 76 152 94L148 110H52Z" fill="url(#e1)" stroke="#2c7d73" stroke-width="1.500"/><path d="M50 92Q80 84 110 92" stroke="#fff" stroke-opacity=".6" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="54" y="70" width="58" height="11" rx="5.500" fill="#3a0912"/><path d="M128 82L140 48H154" stroke="#3a0912" stroke-width="4.500" fill="none" stroke-linecap="round"/><circle cx="158" cy="52" r="5.500" fill="#fff3cf"/><path d="M163 52l24-9v18z" fill="rgba(255,243,207,.5)"/>'
-+LS('M54 88L58 104',SK)+CB(62,44,'f','#fff',.95,HELM('#ffd4dc'))+'<path d="M74 66L98 64" stroke="'+SK+'" stroke-width="5" stroke-linecap="round"/>'
-+LS('M104 74L122 88L112 104',NV)+SH(112,106)+CB(108,38,'m','#fff',1,'<path d="M-3 17l3 10 3-10z" fill="#2a6fb5"/>'+HELM('#fff'))+'<path d="M116 60L140 54" stroke="'+SK+'" stroke-width="5" stroke-linecap="round"/></svg>';
-const COUPLE='<svg viewBox="0 0 190 140"><ellipse cx="95" cy="135" rx="70" ry="5" fill="rgba(0,0,0,.22)"/><rect x="40" y="62" width="24" height="34" rx="9" fill="#f4a23a"/>'+LS('M72 98V124M84 98V124M112 98V124M124 98V124',NV)+SH(72,127)+SH(84,127)+SH(112,127)+SH(124,127)+'<path d="M102 90L136 90L142 112L96 112z" fill="#ff9db0"/>'+CB(78,48,'m','#2a6fb5',1.100,'<path d="M-3 17l3 10 3-10z" fill="#fff"/>')+CB(118,52,'f','#ffc2d1',1.100,'')+'<path d="M92 92Q98 104 106 92" stroke="'+SK+'" stroke-width="5" fill="none" stroke-linecap="round"/><path class="hr" d="M98 64c-6-9-17 0-8 9l8 8 8-8c9-9-2-18-8-9z" fill="#ff5a79"/></svg>';
-const PSV=['<svg viewBox="0 0 100 70"><defs>'+GR('p1s','#ff9a6b','#ffe0a8',1)+GR('p1w','#ff9f7a','#2a8fb5',1)+'</defs><rect width="100" height="70" fill="url(#p1s)"/><circle cx="68" cy="34" r="16" fill="#fff3c0" opacity=".5"/><circle cx="68" cy="34" r="9" fill="#fff6d0"/><path d="M60 40Q78 22 100 30V40z" fill="#6a4a6a"/><rect y="38" width="100" height="32" fill="url(#p1w)"/><path d="M56 42h24M60 46h16M62 50h12" stroke="#fff6d0" stroke-width="1.400" stroke-linecap="round"/><path d="M14 70Q18 50 16 34" stroke="#3b2a22" stroke-width="2.500" fill="none"/><path d="M16 34Q6 30 2 38M16 34Q26 28 32 36M16 34Q14 24 6 22M16 34Q20 24 28 22" stroke="#1f6b3a" stroke-width="2.200" fill="none" stroke-linecap="round"/><path d="M40 14q3-3 6 0q3-3 6 0" stroke="#5a3a3a" fill="none"/></svg>',
-'<svg viewBox="0 0 100 70"><defs>'+GR('p2s','#cfe8ff','#fdf1c8',1)+'</defs><rect width="100" height="70" fill="url(#p2s)"/><circle cx="80" cy="14" r="6" fill="#fff6d0"/><path d="M0 36L22 18L40 32L62 14L100 38V70H0z" fill="#8fb7d8"/><path d="M0 44Q30 36 60 46T100 42V70H0z" fill="#9bd36a"/><path d="M0 50Q30 42 60 52T100 48V70H0z" fill="#6fb857"/><path d="M0 56Q30 48 60 58T100 54V70H0z" fill="#d6cf6a"/><path d="M0 62Q30 56 60 64T100 60V70H0z" fill="#4e9b4a"/><path d="M0 42Q30 34 60 44T100 40" stroke="#fff" stroke-opacity=".6" stroke-width="3" fill="none"/><rect x="70" y="46" width="10" height="7" fill="#e6c9a0"/><path d="M68 46L75 40L82 46z" fill="#a04b32"/></svg>',
-'<svg viewBox="0 0 100 70"><defs>'+GR('p3s','#7fa8ff','#ffe3c2',1)+'</defs><rect width="100" height="70" fill="url(#p3s)"/><path d="M0 70L34 24L46 38L62 12L100 70z" fill="#5d78b0"/><path d="M62 12L52 30L58 28L62 34L68 26L72 30z" fill="#fff"/><path d="M20 8L90 38" stroke="#444" stroke-width=".8"/><rect x="52" y="21" width="7" height="5" rx="1" fill="#e33"/><ellipse cx="22" cy="58" rx="22" ry="7" fill="#fff" opacity=".8"/><ellipse cx="74" cy="62" rx="26" ry="7" fill="#fff" opacity=".85"/></svg>'];
 const BGS=['<svg viewBox="0 0 420 640" preserveAspectRatio="xMidYMax slice"><defs>'+GR('s1','#ff9a6b','#ffe0a8',1)+GR('s2','#ff9f7a','#1f7fa8',1)+'</defs><rect width="420" height="640" fill="url(#s1)"/><circle cx="300" cy="270" r="76" fill="#fff3c0" opacity=".45"/><circle cx="300" cy="270" r="38" fill="#fff8de"/><path d="M190 340Q300 250 420 304V344H190z" fill="#7a5a7a" opacity=".65"/><rect y="340" width="420" height="300" fill="url(#s2)"/><path d="M230 352h130M250 366h90M262 382h66M244 400h100" stroke="#fff6d0" stroke-width="3" stroke-linecap="round" opacity=".8"/></svg>',
-'<svg viewBox="0 0 420 640" preserveAspectRatio="xMidYMax slice"><defs>'+GR('s3','#cfe8ff','#fdf1c8',1)+'</defs><rect width="420" height="640" fill="url(#s3)"/><path d="M0 330L90 230L170 310L260 200L420 340V640H0z" fill="#8fb7d8"/><path d="M0 390Q120 330 240 392T420 370V640H0z" fill="#9bd36a"/><path d="M0 450Q120 390 240 452T420 430V640H0z" fill="#6fb857"/><path d="M0 520Q120 460 240 522T420 500V640H0z" fill="#d6cf6a"/><path d="M0 590Q120 540 240 592T420 572V640H0z" fill="#4e9b4a"/></svg>',
-'<svg viewBox="0 0 420 640" preserveAspectRatio="xMidYMax slice"><defs>'+GR('s4','#7fa8ff','#ffe3c2',1)+'</defs><rect width="420" height="640" fill="url(#s4)"/><path d="M0 640L110 300L170 380L270 160L420 640z" fill="#5d78b0"/><path d="M270 160L215 270L248 258L270 296L298 240L318 262z" fill="#fff"/><ellipse cx="90" cy="500" rx="150" ry="36" fill="#fff" opacity=".8"/><ellipse cx="340" cy="560" rx="170" ry="38" fill="#fff" opacity=".85"/></svg>'];
+'<svg viewBox="0 0 420 640" preserveAspectRatio="xMidYMax slice"><defs>'+GR('s3','#cfe8ff','#fdf1c8',1)+'</defs><rect width="420" height="640" fill="url(#s3)"/><path d="M0 330L90 230L170 310L260 200L420 340V640H0z" fill="#8fb7d8"/><path d="M0 390Q120 330 240 392T420 370V640H0z" fill="#9bd36a"/><path d="M0 450Q120 390 240 452T420 430V640H0z" fill="#6fb857"/><path d="M0 520Q120 460 240 522T420 500V640H0z" fill="#d6cf6a"/><path d="M0 590Q120 540 240 592T420 572V640H0z" fill="#4e9b4a"/></svg>'];
 const TRAVEL='<svg viewBox="0 0 210 200"><ellipse cx="105" cy="192" rx="80" ry="6" fill="rgba(0,0,0,.22)"/><rect x="36" y="86" width="26" height="36" rx="10" fill="#f4a23a"/>'+LS('M72 132V172M88 132V172M126 132V172M142 132V172',NV)+SH(72,176)+SH(88,176)+SH(126,176)+SH(142,176)+'<path d="M112 120L156 120L164 150L104 150z" fill="#ff9db0"/>'+CB(76,70,'m','#2a6fb5',1.500,'<path d="M-17-8C-16-24 16-24 17-8z" fill="#2a6fb5"/><path d="M8-8h16" stroke="#2a6fb5" stroke-width="4" stroke-linecap="round"/>')+CB(138,74,'f','#ffc2d1',1.500,'<ellipse cx="0" cy="-12" rx="25" ry="6" fill="#f4d58a"/><path d="M-14-12Q0-30 14-12z" fill="#f4d58a"/><path d="M-14-13H14" stroke="#e5547a" stroke-width="3"/>')+'<path d="M96 120Q108 138 124 122" stroke="'+SK+'" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M58 112L42 84" stroke="'+SK+'" stroke-width="6" stroke-linecap="round"/><circle cx="41" cy="82" r="5" fill="'+SK+'"/><path class="hr" d="M108 100c-5-8-15 0-7 8l7 7 7-7c8-8-2-16-7-8z" fill="#ff5a79"/></svg>';
 const IG=(k,label,c,svg)=>'<div class="ig '+(c||'')+(svg?' art':'')+'" data-k="'+k+'" data-label="'+label+'">'+(svg||'')+'</div>';
-const LG='stroke="#2c3e75" stroke-width="5" stroke-linecap="round" fill="none"';
 const capH=(n,t)=>'<div class="cap"><small>OUR STORY · '+n+'/3</small><b class="sec-title">'+t+'</b><em></em></div>';
-$('#sA').innerHTML='<div class="sky" style="background:linear-gradient(#ffd0a0,#ffeed8 55%,#fff7ea)"></div><i class="sun"></i><div class="cl"></div><div class="hills"></div><div class="trees"></div><div class="world"><div class="lm">'+IG('bgSchool','Trường THCS','',LM1)+'</div><div class="lm">'+IG('bgHighSchool','THPT Mê Linh','',LM2)+'</div><div class="lm">'+IG('bgUni','ĐHQGHN','',LM3)+'</div></div><div class="rd2"></div><div class="veh"><div class="v b">'+IG('coupleBike','','',BIKE)+'</div><div class="v e">'+IG('coupleEbike','','',EBIKE)+'</div><div class="v c">'+IG('coupleHands','','',COUPLE)+'</div></div>'+Array.from({length:12},(_,i)=>'<i class="pt2" style="left:'+(i*9+3)+'%;animation-delay:-'+(i*.7)+'s"></i>').join('')+capH(1,'Tình yêu tuổi học trò');
 /* ===================== 📍 [HIỆU ỨNG] HÀNH TRÌNH THANH XUÂN: CON TRỎ CHẠY DỌC ĐƯỜNG =====================
    - Con đường được TÍNH từ kích thước thật của khung (hàm jrLayout) nên luôn uốn lượn đẹp trên cả máy tính lẫn điện thoại.
    - Muốn con trỏ chạy chậm/nhanh: sửa số 2.2 (mili giây trên mỗi px) trong hjGo. Thời gian dừng ở mỗi điểm: HJ.hold.
@@ -2425,7 +2394,7 @@ function fwStart(){const c=$('#fwc'),x=c.getContext('2d'),W=c.width=app.clientWi
  T(volley,500);T(()=>{[0,350,700].forEach(dl=>T(()=>fwOn&&rocket(W*(.2+Math.random()*.6),H*(.14+Math.random()*.2),burst),dl))},900);T(finale,3000);
  (function lp(){if(!fwOn){x.clearRect(0,0,W,H);return}x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,.24)';x.fillRect(0,0,W,H);x.globalCompositeOperation='lighter';
   for(let i=R.length-1;i>=0;i--){const r=R[i],dx=r.tx-r.x,dy=r.ty-r.y,dd=Math.hypot(dx,dy);if(dd<12){R.splice(i,1);r.cb(r.x,r.y);continue}r.x+=dx/dd*10;r.y+=dy/dd*10;add(r.x,r.y,(Math.random()-.5)*.6,Math.random()*.8,'255,200,120',{d:.06,g:0,s:1.200});x.fillStyle='#fff';x.beginPath();x.arc(r.x,r.y,2.200,0,7);x.fill()}
-  if(fwP.length>(LITE?1800:5000))fwP.splice(0,fwP.length-(LITE?1800:5000));
+  if(fwP.length>(LITE?750:2500))fwP.splice(0,fwP.length-(LITE?750:2500));
   fwP=fwP.filter(p=>{p.a++;if(p.m==1){if(p.a<260){p.x+=(p.tx-p.x)*.07+(Math.random()-.5)*.22;p.y+=(p.ty-p.y)*.07+(Math.random()-.5)*.22}else{p.m=0;p.vx=(Math.random()-.5)*1.200;p.vy=-Math.random()*.6;p.g=.03;p.d=.013}}else{p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.vx*=.985}
    p.l-=p.d;if(p.cr&&p.l<.55){p.cr=0;for(let q=0;q<3;q++)add(p.x,p.y,(Math.random()-.5)*2.6,(Math.random()-.5)*2.6,'255,255,255',{d:.05,s:1,cr:0})}if(p.l<=0)return false;const al=Math.min(1,p.l*1.4)*(p.m==1?.95:.9);
    x.fillStyle='rgba('+p.c+','+al*.18+')';x.beginPath();x.arc(p.x,p.y,p.s*3.200,0,7);x.fill();x.fillStyle='rgba('+p.c+','+al+')';x.beginPath();x.arc(p.x,p.y,p.s,0,7);x.fill();return true});
@@ -2525,7 +2494,7 @@ function skyFlash(col,big){const e=$('#sC .sf');if(!e)return;e.style.setProperty
 /* ===================== 📍 [HIỆU ỨNG] MỞ MÀN (rèm nhung + ánh sáng + chữ hiện từng ký tự) =====================
    Rèm tự mở sau 1700 mili giây (1000 = 1 giây); khách chạm vào màn hình thì mở ngay. Trong lúc rèm khép, trang bị khóa để không lỡ lướt qua trang khác. */
 (function(){const cu=$('#curtain'),hl=$('.hero-light');if(!cu)return;lock=true;
- const sp=$('.cov .ttl span');if(sp){sp.innerHTML=[...sp.textContent].map((c,i)=>'<span class="ch" style="--k:'+i+'">'+(c==' '?'&nbsp;':c)+'</span>').join('');sp.setAttribute('aria-label','LỄ THÀNH HÔN')}
+ const sp=$('.cov .ttl span');if(sp){sp.innerHTML=[...sp.textContent].map((c,i)=>'<span class="ch" style="--k:'+i+'">'+(c==' '?'&nbsp;':c)+'</span>').join('');sp.setAttribute('aria-label','LỄ VU QUY')}
  const hs=document.createElement('div');hs.className='hero-sparks';scenes[0].insertBefore(hs,scenes[0].firstChild);
  for(let i=0;i<(LITE?12:26);i++){const e=document.createElement('i');e.style.cssText='left:'+(Math.random()*96+2)+'%;top:'+(Math.random()*92+2)+'%;--s:'+(6+Math.random()*10)+'px;--t:'+(2.2+Math.random()*2.4)+'s;--dl:-'+(Math.random()*4)+'s';hs.appendChild(e)}
  let opened=false;
@@ -2533,7 +2502,7 @@ function skyFlash(col,big){const e=$('#sC .sf');if(!e)return;e.style.setProperty
   setTimeout(()=>{try{burst(90)}catch(e){}},1300);setTimeout(()=>{try{burst(60)}catch(e){}},2500);
   setTimeout(()=>{lock=false},1800);setTimeout(()=>{cu.style.display='none';if(hl)hl.style.display='none'},3300);setTimeout(()=>app.classList.remove('hero-play'),9500)}
  cu.addEventListener('click',openCurtain);cu.addEventListener('touchend',openCurtain,{passive:true});
- setTimeout(openCurtain,1700)})();
+ setTimeout(openCurtain,1100)})();
 // start
 $('#up').style.visibility='hidden';
 /* ===================== 📍 [HIỆU ỨNG] INTERSECTIONOBSERVER: kích hoạt hoạt ảnh khi cuộn tới (tìm: INTERSECTIONOBSERVER) =====================
@@ -2556,8 +2525,7 @@ try{const ro=new ResizeObserver(()=>{clearTimeout(thLayout.t);thLayout.t=setTime
 addEventListener('load',thLayout);thLayout();galStart();
 
 
-/* 📍 [HIỆU NĂNG] Giải mã sẵn ảnh lúc rảnh (sau khi mở màn) để lúc khung ảnh hiện ra không bị khựng */
-setTimeout(()=>{const im=[...document.querySelectorAll('img[loading=lazy]')];let k=0;(function nx(){if(k>=im.length)return;const e=im[k++];e.loading='eager';(e.decode?e.decode():Promise.resolve()).catch(()=>{}).then(()=>setTimeout(()=>('requestIdleCallback' in window?requestIdleCallback(nx,{timeout:900}):nx()),250))})()},7000);
+/* 📍 [HIỆU NĂNG] Để trình duyệt tự lazy-load ảnh bộ sưu tập khi khách cuộn tới, tránh tải dồn gây lag 4G */
 
 /* 📍 [HIỆU NĂNG] Ảnh Hành trình tải sớm (chỉ 5 ảnh) để biết đúng tỷ lệ -> khung ôm ảnh ngay, không giật khi ảnh về muộn */
 setTimeout(()=>{JPH.forEach(f=>{const im=f.querySelector('img');if(im){im.loading='eager';im.fetchPriority='low'}})},2500);

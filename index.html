@@ -1761,8 +1761,8 @@ background:linear-gradient(180deg,#a01e33,var(--wine));box-shadow:inset 0 0 0 1p
     <div class="gbox" id="gbox">
       <div class="gb-lb"><i></i><span>Trân trọng kính mời</span><i></i></div>
       <div class="gb-nm" id="guest">Quý khách</div>
-      <div class="gb-sub">Đến dự buổi tiệc chung vui cùng gia đình</div>
-      <div class="gb-dt">17:00 · Thứ Bảy, 19/12/2026</div>
+      <div class="gb-sub" id="gsub">Đến dự buổi tiệc chung vui cùng gia đình</div>
+      <div class="gb-dt" id="gdate">17:00 · Thứ Bảy, 19/12/2026</div>
     </div>
     <div class="ico-row"><svg class="ic"><use href="#i-ring"/></svg><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-glass"/></svg></div>
   </div>
@@ -2034,7 +2034,11 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const LITE=(()=>{try{return matchMedia('(pointer:coarse)').matches||innerWidth<=820||(navigator.deviceMemory||8)<=4||(navigator.hardwareConcurrency||8)<=4}catch(e){return false}})();document.documentElement.classList.toggle('lite',LITE);
 const scenes=$$('.scene'),dotsEl=$('#dots');let cur=0,lock=false;
 // guest name from ?to=Ten
-try{const g=(new URLSearchParams(location.search).get('to')||new URLSearchParams(location.hash.replace(/^#/,'')).get('to')||'').trim();if(g){const el=$('#guest');if(el)el.textContent=g}}catch(e){}
+try{const Q=new URLSearchParams(location.search),H=new URLSearchParams(location.hash.replace(/^#/,''));
+const g=(Q.get('to')||H.get('to')||'').trim();if(g){const el=$('#guest');if(el)el.textContent=g}
+const s=(Q.get('s')||H.get('s')||'').trim();
+const SM={t1:['Đến dự buổi tiệc chung vui cùng gia đình','17:00 · Thứ Bảy, 19/12/2026'],t2:['Đến dự Lễ Vu Quy cùng gia đình','08:00 · Chủ Nhật, 20/12/2026'],all:['Đến dự tiệc chung vui & Lễ Vu Quy cùng gia đình','17:00 (19/12) Tiệc chung vui<br>08:00 (20/12) Lễ Vu Quy']};
+if(SM[s]){const sb=$('#gsub'),dt=$('#gdate');if(sb)sb.textContent=SM[s][0];if(dt)dt.innerHTML=SM[s][1]}}catch(e){}
 // lotus petals
 if(CFG.photoA||CFG.photoB){$$('.pola div').forEach((d,i)=>{const s=i?CFG.photoB:CFG.photoA;if(s)d.outerHTML='<img loading="lazy" decoding="async" alt="" src="'+s+'">'})}
 // dots

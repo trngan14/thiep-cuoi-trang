@@ -7,14 +7,12 @@
 <title>Lễ Vu Quy · Trọng An &amp; Thu Trang</title>
 <meta name="theme-color" content="#4a0b17">
 <meta name="description" content="Trân trọng kính mời quý khách đến dự lễ vu quy của Trọng An &amp; Thu Trang, ngày 19 và 20/12/2026 tại Mê Linh, Hà Nội.">
-<link rel="canonical" href="https://trngan14.github.io/thiep-cuoi-trang/">
 <!-- 📍 Các thẻ og nằm ngay đầu head để Messenger/Zalo/Facebook đọc được ngay. Không đặt dữ liệu dài phía trên chúng. -->
 <!-- 📍 [ẢNH LINK] ẢNH + TIÊU ĐỀ HIỆN KHI GỬI LINK QUA ZALO/FACEBOOK: ảnh là images/anh-nen.jpg (ảnh cưới của bạn, đặt đúng tên này, khổ ngang 1200x630, nhẹ dưới 300KB, cô dâu chú rể nằm giữa ảnh). Nếu đổi tên miền, sửa 3 chỗ có chữ trngan14.github.io (Ctrl+F). -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Thiệp mời cưới Trọng An &amp; Thu Trang">
 <meta property="og:title" content="THIỆP MỜI CƯỚI TRỌNG AN &amp; THU TRANG">
 <meta property="og:description" content="Trân trọng kính mời bạn đến chung vui cùng gia đình nhà gái · 19 &amp; 20/12/2026 · Mê Linh, Hà Nội">
-<meta property="og:url" content="https://trngan14.github.io/thiep-cuoi-trang/">
 <meta property="og:image" content="https://trngan14.github.io/thiep-cuoi-trang/images/anh-nen.jpg?v=2">
 <meta property="og:image:secure_url" content="https://trngan14.github.io/thiep-cuoi-trang/images/anh-nen.jpg?v=2">
 <meta property="og:image:type" content="image/jpeg">
@@ -2036,7 +2034,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const LITE=(()=>{try{return matchMedia('(pointer:coarse)').matches||innerWidth<=820||(navigator.deviceMemory||8)<=4||(navigator.hardwareConcurrency||8)<=4}catch(e){return false}})();document.documentElement.classList.toggle('lite',LITE);
 const scenes=$$('.scene'),dotsEl=$('#dots');let cur=0,lock=false;
 // guest name from ?to=Ten
-try{const g=(new URLSearchParams(location.search).get('to')||'').trim();if(g){const el=$('#guest');if(el)el.textContent=g}}catch(e){}
+try{const g=(new URLSearchParams(location.search).get('to')||new URLSearchParams(location.hash.replace(/^#/,'')).get('to')||'').trim();if(g){const el=$('#guest');if(el)el.textContent=g}}catch(e){}
 // lotus petals
 if(CFG.photoA||CFG.photoB){$$('.pola div').forEach((d,i)=>{const s=i?CFG.photoB:CFG.photoA;if(s)d.outerHTML='<img loading="lazy" decoding="async" alt="" src="'+s+'">'})}
 // dots

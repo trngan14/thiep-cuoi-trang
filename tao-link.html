@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tạo Link Thiệp Mời · Trọng An &amp; Thu Trang</title>
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<meta name="theme-color" content="#4a0b17">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{--wine:#5a0f1a;--wine2:#2e060d;--gold:#e0bb75;--gold2:#a8803a;--ivory:#f8f2e4;--ink:#3a0d14;
+--serif:'Playfair Display',Georgia,serif;--sans:'Be Vietnam Pro',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;background:radial-gradient(120% 80% at 50% 0,#6b1423,var(--wine2) 60%,#150408);color:var(--ivory);font-family:var(--sans);padding:18px 14px 48px}
+.wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.hdr{text-align:center;padding:8px 0 4px}
+.hdr h1{font:700 22px/1.25 var(--serif);color:#f6dc9a;letter-spacing:.04em}
+.hdr p{font-size:12.5px;color:rgba(248,242,228,.8);margin-top:4px}
+.card{background:linear-gradient(160deg,#fffaf0,var(--ivory) 65%,#efe4cc);color:var(--ink);border-radius:18px;padding:18px 16px;border:1px solid var(--gold2);box-shadow:0 0 0 3px var(--wine),0 0 0 4px rgba(224,187,117,.65),0 18px 40px rgba(0,0,0,.45)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.seg button{padding:10px 8px;border-radius:12px;border:1px solid rgba(168,128,58,.5);background:rgba(255,250,240,.65);color:var(--wine);font:600 12.5px var(--sans);cursor:pointer;transition:.2s}
+.seg button small{display:block;font-weight:400;font-size:11px;opacity:.8;margin-top:2px}
+.seg button.on{background:linear-gradient(180deg,#8a1a2c,var(--wine));color:#fff7e6;border-color:var(--gold);box-shadow:0 6px 16px rgba(90,15,26,.3)}
+label.lb{display:block;font:600 12px var(--sans);color:var(--wine);margin-bottom:6px}
+input[type=text],textarea{width:100%;padding:11px 13px;border-radius:12px;border:1.5px solid rgba(168,128,58,.6);background:#fff;color:var(--ink);font:500 14px var(--sans);outline:none;transition:.2s}
+input[type=text]:focus,textarea:focus{border-color:var(--wine);box-shadow:0 0 0 3px rgba(90,15,26,.12)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{padding:5px 10px;border-radius:20px;border:1px solid rgba(168,128,58,.5);background:rgba(90,15,26,.06);color:var(--wine);font:500 11.5px var(--sans);cursor:pointer}
+.chips button:active{transform:scale(.96)}
+
+/* Preview box matching index.html */
+.gbox{position:relative;overflow:hidden;margin:14px 0 12px;padding:12px 14px;border-radius:14px;border:1px solid rgba(168,128,58,.6);background:linear-gradient(155deg,#fffcf5,#f4e6ca);box-shadow:inset 0 0 0 1px rgba(224,187,117,.45);text-align:center}
+.gbox:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,244,205,.6) 50%,transparent 68%);transform:translateX(-130%);animation:gbSheen 4.4s ease-in-out infinite;pointer-events:none}
+@keyframes gbSheen{0%,25%{transform:translateX(-130%)}60%,100%{transform:translateX(135%)}}
+@keyframes gbFoil{0%{background-position:-180% center}100%{background-position:180% center}}
+.gb-lb{display:flex;align-items:center;justify-content:center;gap:8px;font:500 10.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#8a6220}
+.gb-lb i{flex:0 1 28px;height:1px;background:linear-gradient(90deg,transparent,#c9973f,transparent)}
+.gb-nm{margin:4px 0 3px;font:700 20px/1.28 var(--serif);background:linear-gradient(110deg,#6e1020 12%,#b88228 38%,#e8c26b 50%,#b88228 62%,#6e1020 88%);background-size:240% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gbFoil 4.2s linear infinite;word-break:break-word}
+.gb-sub{font:400 12px/1.45 var(--sans);color:#5c2a30}
+.gb-dt{margin-top:4px;font:600 12px/1.35 var(--sans);letter-spacing:.05em;color:#8a1a2c}
+
+.urlbox{background:#fff;border:1px dashed rgba(168,128,58,.75);border-radius:11px;padding:9px 11px;font:500 12px/1.45 ui-monospace,monospace;color:#6e1020;word-break:break-all;margin-bottom:10px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{padding:11px 12px;border-radius:12px;border:1px solid var(--gold);background:linear-gradient(180deg,#8a1a2c,var(--wine));color:#fff7e6;font:600 12.5px var(--sans);cursor:pointer;text-align:center;text-decoration:none;transition:.15s}
+.btn:active{transform:scale(.97)}
+.btn.sec{background:#fffaf0;color:var(--wine);border-color:var(--gold2)}
+.btn.full{grid-column:1/-1}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#24060b;color:#f6dc9a;border:1px solid var(--gold);padding:9px 18px;border-radius:30px;font:500 12.5px var(--sans);opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.sec-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.sec-hdr h2{font:700 15px var(--serif);color:var(--wine)}
+.filters{display:flex;gap:6px}
+.filters button{padding:4px 10px;border-radius:20px;border:1px solid rgba(168,128,58,.5);background:transparent;color:var(--wine);font:500 11px var(--sans);cursor:pointer}
+.filters button.on{background:var(--wine);color:#fff7e6;border-color:var(--wine)}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{background:#fff;border:1px solid rgba(168,128,58,.4);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:7px}
+.item.sent{opacity:.72;background:#f7f2e8}
+.it-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.it-nm{font:600 13.5px var(--sans);color:var(--ink)}
+.it-tag{font:600 10.5px var(--sans);padding:2px 8px;border-radius:20px;background:rgba(90,15,26,.1);color:var(--wine);white-space:nowrap}
+.it-act{display:flex;flex-wrap:wrap;gap:6px}
+.it-act button,.it-act a{padding:5px 10px;border-radius:8px;border:1px solid rgba(168,128,58,.5);background:#fffaf0;color:var(--wine);font:500 11.5px var(--sans);cursor:pointer;text-decoration:none}
+.it-act button.pri{background:var(--wine);color:#fff7e6;border-color:var(--wine)}
+.empty{text-align:center;font-size:12.5px;color:#7a5555;padding:14px 8px}
+details summary{cursor:pointer;font:600 13px var(--sans);color:var(--wine);list-style:none;display:flex;align-items:center;justify-content:space-between}
+details summary::-webkit-details-marker{display:none}
+details[open] summary{margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hdr">
+    <h1>Tạo Link Thiệp Mời Cưới</h1>
+    <p>Trọng An &amp; Thu Trang · Nhập tên khách → Copy gửi Zalo / Messenger</p>
+  </header>
+
+  <section class="card">
+    <div class="seg">
+      <button type="button" id="bGroom">Nhà Trai · Lễ Thành Hôn<small>10:00 · Chủ Nhật, 20/12/2026</small></button>
+      <button type="button" id="bBride">Nhà Gái · Lễ Vu Quy<small>17:00 · Thứ Bảy, 19/12/2026</small></button>
+    </div>
+
+    <label class="lb" for="guestIn">Tên khách mời muốn hiển thị trên thiệp</label>
+    <input id="guestIn" type="text" placeholder="Ví dụ: Chú Châu và người thương" autocomplete="off">
+    <div class="chips">
+      <button type="button" data-p="Chú Châu và người thương">Chú Châu và người thương</button>
+      <button type="button" data-p="Anh Minh &amp; Gia đình">Anh Minh &amp; Gia đình</button>
+      <button type="button" data-p="Bạn Thảo và người thương">Bạn Thảo và người thương</button>
+      <button type="button" data-p="Cô Chú Hùng Lan">Cô Chú Hùng Lan</button>
+    </div>
+
+    <div class="gbox">
+      <div class="gb-lb"><i></i><span>Trân trọng kính mời</span><i></i></div>
+      <div class="gb-nm" id="pvName">Quý khách</div>
+      <div class="gb-sub">Đến dự buổi tiệc chung vui cùng gia đình</div>
+      <div class="gb-dt" id="pvDate">10:00 · Chủ Nhật, 20/12/2026</div>
+    </div>
+
+    <div class="urlbox" id="outUrl"></div>
+
+    <div class="btns">
+      <button type="button" class="btn" id="cpLink">📋 Sao chép link</button>
+      <button type="button" class="btn" id="cpMsg">💌 Copy lời mời + link</button>
+      <a class="btn sec" id="openPrev" target="_blank" rel="noopener">👀 Mở xem thử</a>
+      <button type="button" class="btn sec" id="saveOne">＋ Lưu vào danh sách</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <details id="batchBox">
+      <summary><span>✨ Tạo nhanh nhiều khách cùng lúc (mỗi dòng 1 tên)</span><span>▾</span></summary>
+      <textarea id="batchIn" rows="4" placeholder="Chú Châu và người thương&#10;Anh Minh &amp; Gia đình&#10;Bạn Lan&#10;Cô Hoa"></textarea>
+      <div style="margin-top:8px;display:flex;gap:8px">
+        <button type="button" class="btn" id="addBatch" style="flex:1">Tạo danh sách link</button>
+        <button type="button" class="btn sec" id="clrBatch">Xóa ô nhập</button>
+      </div>
+    </details>
+  </section>
+
+  <section class="card">
+    <div class="sec-hdr">
+      <h2>Danh sách đã tạo (<span id="cnt">0</span>)</h2>
+      <div class="filters">
+        <button type="button" data-f="all" class="on">Tất cả</button>
+        <button type="button" data-f="todo">Chưa gửi</button>
+        <button type="button" data-f="sent">Đã gửi</button>
+      </div>
+    </div>
+    <div class="list" id="list"></div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const CFG = {
+  groom: {
+    label: 'Nhà trai',
+    ceremony: 'Lễ Thành Hôn',
+    base: 'https://trngan14.github.io/thiep-cuoi/',
+    date: '10:00 · Chủ Nhật, 20/12/2026'
+  },
+  bride: {
+    label: 'Nhà gái',
+    ceremony: 'Lễ Vu Quy',
+    base: 'https://trngan14.github.io/thiep-cuoi-trang/',
+    date: '17:00 · Thứ Bảy, 19/12/2026'
+  }
+};
+const KEY = 'at_wedding_links_v1';
+let side = location.pathname.includes('thiep-cuoi-trang') ? 'bride' : 'groom';
+let filter = 'all';
+let items = [];
+try { items = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch(e) { items = []; }
+
+const $ = s => document.querySelector(s);
+const toast = msg => {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2000);
+};
+const makeUrl = (s, name) => {
+  const n = (name || '').trim();
+  return CFG[s].base + (n ? '?to=' + encodeURIComponent(n) : '');
+};
+const makeMsg = (s, name) => {
+  const n = (name || '').trim() || 'Quý khách';
+  const c = CFG[s];
+  return `Trân trọng kính mời ${n} đến dự buổi tiệc chung vui cùng gia đình chúng mình vào lúc ${c.date}.\nSự hiện diện của ${n} là niềm vinh hạnh lớn của gia đình!\n\nThiệp mời online: ${makeUrl(s, n)}`;
+};
+async function copyText(txt, okMsg) {
+  try { await navigator.clipboard.writeText(txt); toast(okMsg); }
+  catch(e) {
+    const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy'); ta.remove(); toast(okMsg);
+  }
+}
+function saveStore() { try { localStorage.setItem(KEY, JSON.stringify(items)); } catch(e) {} }
+
+function sync() {
+  $('#bGroom').classList.toggle('on', side === 'groom');
+  $('#bBride').classList.toggle('on', side === 'bride');
+  const n = $('#guestIn').value.trim();
+  $('#pvName').textContent = n || 'Quý khách';
+  $('#pvDate').textContent = CFG[side].date;
+  const u = makeUrl(side, n);
+  $('#outUrl').textContent = u;
+  $('#openPrev').href = u;
+}
+
+function renderList() {
+  const filtered = items.filter(x => filter === 'all' ? true : filter === 'sent' ? x.sent : !x.sent);
+  $('#cnt').textContent = items.length;
+  const box = $('#list');
+  if (!filtered.length) {
+    box.innerHTML = '<div class="empty">Chưa có khách nào trong mục này. Nhập tên ở trên rồi bấm "Lưu vào danh sách" hoặc dùng mục tạo nhiều khách.</div>';
+    return;
+  }
+  box.innerHTML = filtered.map(x => {
+    const u = makeUrl(x.side, x.name);
+    return `<div class="item ${x.sent ? 'sent' : ''}" data-id="${x.id}">
+      <div class="it-top">
+        <span class="it-nm">${x.sent ? '✓ ' : ''}${esc(x.name)}</span>
+        <span class="it-tag">${CFG[x.side].label}</span>
+      </div>
+      <div class="it-act">
+        <button type="button" class="pri" data-a="cp">Copy link</button>
+        <button type="button" data-a="msg">Copy lời mời</button>
+        <a href="${u}" target="_blank" rel="noopener">Xem</a>
+        <button type="button" data-a="tog">${x.sent ? 'Bỏ đã gửi' : 'Đánh dấu đã gửi'}</button>
+        <button type="button" data-a="del">Xóa</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+$('#bGroom').onclick = () => { side = 'groom'; sync(); };
+$('#bBride').onclick = () => { side = 'bride'; sync(); };
+$('#guestIn').oninput = sync;
+document.querySelectorAll('.chips button').forEach(b => b.onclick = () => { $('#guestIn').value = b.dataset.p; sync(); });
+
+$('#cpLink').onclick = () => copyText(makeUrl(side, $('#guestIn').value), 'Đã sao chép link mời ✓');
+$('#cpMsg').onclick = () => copyText(makeMsg(side, $('#guestIn').value), 'Đã sao chép lời mời + link ✓');
+$('#saveOne').onclick = () => {
+  const n = $('#guestIn').value.trim();
+  if (!n) { toast('Hãy nhập tên khách mời trước nhé!'); $('#guestIn').focus(); return; }
+  items.unshift({ id: Date.now() + Math.random(), name: n, side, sent: false });
+  saveStore(); renderList(); toast('Đã lưu "' + n + '" vào danh sách ✓');
+};
+$('#addBatch').onclick = () => {
+  const lines = $('#batchIn').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  if (!lines.length) { toast('Hãy nhập ít nhất 1 tên khách!'); return; }
+  lines.reverse().forEach(n => items.unshift({ id: Date.now() + Math.random(), name: n, side, sent: false }));
+  $('#batchIn').value = '';
+  saveStore(); renderList(); toast('Đã tạo ' + lines.length + ' link khách mời ✓');
+};
+$('#clrBatch').onclick = () => { $('#batchIn').value = ''; };
+
+document.querySelectorAll('.filters button').forEach(b => b.onclick = () => {
+  filter = b.dataset.f;
+  document.querySelectorAll('.filters button').forEach(x => x.classList.toggle('on', x === b));
+  renderList();
+});
+
+$('#list').onclick = e => {
+  const btn = e.target.closest('button[data-a]'); if (!btn) return;
+  const id = +btn.closest('.item').dataset.id;
+  const idx = items.findIndex(x => x.id === id); if (idx < 0) return;
+  const it = items[idx], a = btn.dataset.a;
+  if (a === 'cp') { copyText(makeUrl(it.side, it.name), 'Đã copy link của ' + it.name); }
+  if (a === 'msg') { copyText(makeMsg(it.side, it.name), 'Đã copy lời mời cho ' + it.name); }
+  if (a === 'tog') { it.sent = !it.sent; saveStore(); renderList(); }
+  if (a === 'del') { items.splice(idx, 1); saveStore(); renderList(); }
+};
+
+sync(); renderList();
+</script>
+</body>
+</html>

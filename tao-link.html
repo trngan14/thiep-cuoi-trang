@@ -248,7 +248,8 @@ function makeUrl(s, name, sl) {
   if (n) p.set('to', n);
   if (sl && sl !== c.defaultSlot) p.set('s', sl);
   const qs = p.toString();
-  return c.base + (qs ? '?' + qs : '');
+  // Dùng index.html?... để bỏ qua cache og:url cũ của Facebook/Messenger (bấm ảnh preview vẫn giữ nguyên ?to=)
+  return qs ? (c.base + 'index.html?' + qs) : c.base;
 }
 
 function makeMsg(s, name, sl, pron) {
